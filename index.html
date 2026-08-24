@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-wind"></i>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="nav-item active" data-tab="weather"><i class="fa-solid fa-cloud-sun-rain"></i><span>Weather</span></a>
+        <a href="#" class="nav-item" data-tab="cities"><i class="fa-solid fa-list-ul"></i><span>Cities</span></a>
+        <a href="#" class="nav-item" data-tab="map"><i class="fa-solid fa-map"></i><span>Map</span></a>
+        <a href="#" class="nav-item" data-tab="settings"><i class="fa-solid fa-sliders"></i><span>Settings</span></a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      
+    
+      <header class="search-header">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" placeholder="Search for cities">
+        </div>
+        <button id="location-btn" class="location-btn" title="Use Current Location">
+          <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+      </header>
+
+      
+      <div id="weather-tab" class="tab-view active-view">
+        <div class="weather-display">
+          
+          
+          <div class="left-panel">
+            
+            
+            <section class="hero-card">
+              <div class="hero-info">
+                <h1 id="city-name">Jalalpur Pirwala</h1>
+                <p class="rain-chance">Chance of rain: <span id="rain-chance-val"></span></p>
+                <h2 id="current-temp">31°</h2>
+              </div>
+              <div class="hero-icon">
+                <img id="main-weather-icon" src="https://openweathermap.org/img/wn/01d@4x.png" alt="Weather condition">
+              </div>
+            </section>
+
+        
+            <section class="card forecast-card">
+              <h3>TODAY'S FORECAST</h3>
+              <div class="hourly-container" id="hourly-container"></div>
+            </section>
+
+            
+            <section class="card air-conditions-card">
+              <div class="card-header">
+                <h3>AIR CONDITIONS</h3>
+                <button class="see-more-btn">See more</button>
+              </div>
+              <div class="conditions-grid">
+                <div class="condition-item">
+                  <i class="fa-solid fa-temperature-three-quarters"></i>
+                  <div>
+                    <span class="label">Real Feel</span>
+                    <p class="value" id="real-feel">30°</p>
+                  </div>
+                </div>
+                <div class="condition-item">
+                  <i class="fa-solid fa-wind"></i>
+                  <div>
+                    <span class="label">Wind</span>
+                    <p class="value" id="wind-speed">0.2 km/h</p>
+                  </div>
+                </div>
+                <div class="condition-item">
+                  <i class="fa-solid fa-droplet"></i>
+                  <div>
+                    <span class="label">Chance of rain</span>
+                    <p class="value" id="air-rain-chance">0%</p>
+                  </div>
+                </div>
+                <div class="condition-item">
+                  <i class="fa-solid fa-sun"></i>
+                  <div>
+                    <span class="label">UV Index</span>
+                    <p class="value" id="uv-index">3</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+        
+          <div class="right-panel">
+            <section class="card weekly-card">
+              <h3>7-DAY FORECAST</h3>
+              <div class="weekly-list" id="weekly-list"></div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+
+      
+      <div id="cities-tab" class="tab-view hidden-view">
+        <div class="card view-panel">
+          <h3>RECENT SEARCHES & SAVED CITIES</h3>
+          <ul id="cities-list" class="interactive-list">
+            <li class="city-item"><span>Madrid</span> <span class="badge">Default</span></li>
+            <li class="city-item"><span>London</span> <span class="badge">Saved</span></li>
+            <li class="city-item"><span>Tokyo</span> <span class="badge">Saved</span></li>
+          </ul>
+        </div>
+      </div>
+
+      
+      <div id="map-tab" class="tab-view hidden-view">
+        <div class="card view-panel map-placeholder">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <h3>INTERACTIVE WEATHER MAP</h3>
+          <p>Live satellite weather radar layer view enabled.</p>
+        </div>
+      </div>
+
+      
+      <div id="settings-tab" class="tab-view hidden-view">
+        <div class="card view-panel">
+          <h3>PREFERENCES & SETTINGS</h3>
+          <div class="settings-list">
+            <div class="setting-row">
+              <div>
+                <strong>Temperature Units</strong>
+                <p class="setting-desc">Switch between Celsius and Fahrenheit</p>
+              </div>
+              <button id="unit-toggle" class="see-more-btn">°C (Metric)</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Dark Mode</strong>
+                <p class="setting-desc">Always-on dark theme styling</p>
+              </div>
+              <input type="checkbox" checked disabled>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
